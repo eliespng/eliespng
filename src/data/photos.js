@@ -49,4 +49,8 @@ export const photos = [
   { id: 45, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1781424864/IMG_7239_s0cz5p.heic', title: '"Claire" de Lune, antibes', date: '2026' },
   { id: 46, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1781424864/IMG_7364_aymqin.heic', title: 'éclat', date: '2026' },
   { id: 47, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1781424865/IMG_7482_cxkd65.heic', title: 'amsterdam by night', date: '2026' },
+  { id: 48, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1786748171/IMG_8982_dxzo4d.heic', title: 'light', date: '2026' },
+  { id: 49, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1786748170/IMG_7817_iy31v4.heic', title: 'sunset at merville', date: '2026' },
+  { id: 50, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1786748170/IMG_9180_thng23.heic', title: 'solitude', date: '2026' },
+  { id: 51, src: 'https://res.cloudinary.com/dczrr0l5d/image/upload/q_auto/f_auto/w_1600/v1786748172/IMG_9251_xx8pz0.heic', title: 'bonheur', date: '2026' },
 ]
