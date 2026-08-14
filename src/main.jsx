@@ -8,11 +8,11 @@ import './index.css'
 
 function Nav() {
   const link = ({ isActive }) =>
-    `text-sm lowercase tracking-wide ${isActive ? 'opacity-100' : 'opacity-50 hover:opacity-100'}`
+    `text-xs sm:text-sm lowercase tracking-wide ${isActive ? 'opacity-100' : 'opacity-50 hover:opacity-100'}`
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 flex justify-between items-center px-8 py-6">
-      <NavLink to="/" className="text-sm lowercase tracking-widest">elies.png</NavLink>
-      <div className="flex gap-8">
+    <nav className="fixed top-0 left-0 right-0 z-40 flex justify-between items-center px-5 sm:px-8 py-4 sm:py-6 bg-[#0a0a0a]/80 backdrop-blur-md">
+      <NavLink to="/" className="text-xs sm:text-sm lowercase tracking-widest">elies.png</NavLink>
+      <div className="flex gap-5 sm:gap-8">
         <NavLink to="/galerie" className={link}>galerie</NavLink>
         <NavLink to="/a-propos" className={link}>à propos</NavLink>
       </div>
