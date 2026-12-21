@@ -1,18 +1,40 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom'
 import Landing from './pages/Landing.jsx'
 import Gallery from './pages/Gallery.jsx'
 import About from './pages/About.jsx'
 import './index.css'
 
 function Nav() {
-  const link = ({ isActive }) =>
-    `text-xs sm:text-sm lowercase tracking-wide ${isActive ? 'opacity-100' : 'opacity-50 hover:opacity-100'}`
+  const { pathname } = useLocation()
+  const [hidden, setHidden] = useState(false)
+  const [solid, setSolid] = useState(false)
+
+  // Le menu s'efface quand on descend dans les photos, revient quand on remonte.
+  useEffect(() => {
+    let last = window.scrollY
+    const on = () => {
+      const y = window.scrollY
+      setSolid(y > 40)
+      setHidden(y > 160 && y > last)
+      last = y
+    }
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+
+  useEffect(() => { setHidden(false) }, [pathname])
+
+  if (pathname === '/') return null
+
+  const link = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 flex justify-between items-center px-5 sm:px-8 py-4 sm:py-6 bg-[#0a0a0a]/80 backdrop-blur-md">
-      <NavLink to="/" className="text-xs sm:text-sm lowercase tracking-widest">elies.png</NavLink>
-      <div className="flex gap-5 sm:gap-8">
+    <nav className={`site-nav ${hidden ? 'is-hidden' : ''} ${solid ? 'is-solid' : ''}`}>
+      <NavLink to="/" className="nav-home">
+        elies<span className="text-[#e9d9b4]">.</span>png
+      </NavLink>
+      <div className="flex gap-6 sm:gap-10">
         <NavLink to="/galerie" className={link}>galerie</NavLink>
         <NavLink to="/a-propos" className={link}>à propos</NavLink>
       </div>
@@ -20,15 +42,25 @@ function Nav() {
   )
 }
 
+function ScrollTop() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  return null
+}
+
 function App() {
+  const location = useLocation()
   return (
     <div className="grain min-h-screen">
+      <ScrollTop />
       <Nav />
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/galerie" element={<Gallery />} />
-        <Route path="/a-propos" element={<About />} />
-      </Routes>
+      <div key={location.pathname} className="page-fade">
+        <Routes location={location}>
+          <Route path="/" element={<Landing />} />
+          <Route path="/galerie" element={<Gallery />} />
+          <Route path="/a-propos" element={<About />} />
+        </Routes>
+      </div>
     </div>
   )
 }
