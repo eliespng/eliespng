@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { photos } from '../data/photos.js'
+import { photos } from '../data/gallery.js'
 import { sized, square, srcSet } from '../lib/cloudinary.js'
 
 const NAME = 'elies'
@@ -23,7 +23,7 @@ export default function Landing() {
       photos.slice(0, 6).forEach((p, i) => {
         const img = new Image()
         // mêmes tailles que la galerie, pour que le navigateur réutilise ces images
-        if (mobile && i % 3 !== 0) {
+        if (mobile && i !== 0 && i !== 5) {
           img.sizes = '50vw'
           img.srcset = srcSet(square, p.src, [300, 500, 800])
         } else {

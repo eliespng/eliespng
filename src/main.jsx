@@ -24,7 +24,8 @@ function Nav() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
-  useEffect(() => { setHidden(false) }, [pathname])
+  const top = section(pathname)
+  useEffect(() => { setHidden(false) }, [top])
 
   if (pathname === '/') return null
 
@@ -42,9 +43,18 @@ function Nav() {
   )
 }
 
+// La page de premier niveau (accueil, galerie, à propos).
+// Ouvrir une photo (/galerie/palavas) ne change pas de page.
+const section = (pathname) => pathname.split('/')[1] || 'accueil'
+
+// C'est le site qui décide où se placer (et non le navigateur), pour que
+// fermer une photo ramène doucement à elle dans la galerie.
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+
 function ScrollTop() {
   const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const top = section(pathname)
+  useEffect(() => { window.scrollTo(0, 0) }, [top])
   return null
 }
 
@@ -54,10 +64,10 @@ function App() {
     <div className="grain min-h-screen">
       <ScrollTop />
       <Nav />
-      <div key={location.pathname} className="page-fade">
+      <div key={section(location.pathname)} className="page-fade">
         <Routes location={location}>
           <Route path="/" element={<Landing />} />
-          <Route path="/galerie" element={<Gallery />} />
+          <Route path="/galerie/:slug?" element={<Gallery />} />
           <Route path="/a-propos" element={<About />} />
         </Routes>
       </div>

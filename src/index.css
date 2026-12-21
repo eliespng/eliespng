@@ -226,6 +226,21 @@ a { color: inherit; text-decoration: none; }
 }
 .photo-frame:focus-visible { box-shadow: 0 0 0 1px rgba(233, 217, 180, 0.5); }
 
+/* le silence entre deux suites */
+.pause {
+  display: flex;
+  justify-content: center;
+  padding: 4.5rem 0 4rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--warm);
+  opacity: 0.45;
+  user-select: none;
+}
+@media (min-width: 640px) {
+  .pause { padding: 7.5rem 0 7rem; font-size: 1.25rem; }
+}
+
 .moon-dot {
   width: 5px; height: 5px;
   border-radius: 50%;
@@ -249,11 +264,26 @@ a { color: inherit; text-decoration: none; }
   touch-action: pan-y;
 }
 .lightbox.is-closing { opacity: 0; }
-.lightbox-img {
-  max-width: 100%;
-  max-height: calc(100vh - 9rem);
-  max-height: calc(100svh - 9rem);
+.lightbox-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 11rem);
+  height: calc(100svh - 11rem);
+}
+.lightbox-stage > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+.lightbox-ghost {
+  filter: blur(18px);
+  opacity: 0.5;
+  transition: opacity 900ms var(--ease) 200ms;
+}
+.lightbox-ghost.is-gone { opacity: 0; }
+.lightbox-img {
   opacity: 0;
   transform: scale(0.99);
   transition: opacity 700ms var(--ease), transform 1000ms var(--ease-slow);

@@ -38,6 +38,7 @@ export default function Photo({ photo, crop = false, sizes, delay = 0, onOpen, e
       type="button"
       onClick={onOpen}
       aria-label={photo.title}
+      data-slug={photo.slug}
       className={`photo-frame group ${crop ? 'aspect-square' : ''}`}
     >
       {/* ombre floue : réserve la place, laisse deviner */}

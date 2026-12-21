@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { sized, srcSet } from '../lib/cloudinary.js'
+import { createPortal } from 'react-dom'
+import { ghost, sized, srcSet } from '../lib/cloudinary.js'
 
 const WIDTHS = [800, 1200, 1600, 2000]
-const SIZES = '100vw'
+// sur ordinateur la photo tient dans la hauteur de l'écran : inutile de charger plus grand
+const SIZES = '(orientation: landscape) 80vh, 100vw'
 const full = (src) => sized(src, 1600)
 const fullSet = (src) => srcSet(sized, src, WIDTHS)
 
@@ -65,7 +67,8 @@ export default function Lightbox({ photos, index, onClose, onIndex }) {
 
   const p = photos[current]
 
-  return (
+  // Affichée directement dans la page, au-dessus du menu et de tout le reste.
+  return createPortal(
     <div
       className={`lightbox ${closing ? 'is-closing' : ''}`}
       onClick={close}
@@ -77,6 +80,16 @@ export default function Lightbox({ photos, index, onClose, onIndex }) {
       aria-label={p.title}
     >
       <figure className="flex flex-col items-center justify-center w-full h-full px-0 sm:px-16 py-16 sm:py-14">
+        <div className="lightbox-stage">
+          {/* l'aperçu flou s'affiche tout de suite, la photo se pose dessus */}
+          <img
+            key={`g${p.id}`}
+            src={ghost(p.src)}
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+            className={`lightbox-ghost photo ${ready ? 'is-gone' : ''}`}
+          />
         <img
           key={p.id}
           src={full(p.src)}
@@ -87,6 +100,7 @@ export default function Lightbox({ photos, index, onClose, onIndex }) {
           onLoad={() => setReady(true)}
           className={`lightbox-img photo ${ready ? 'is-ready' : ''}`}
         />
+        </div>
         <figcaption className={`lightbox-caption ${ready ? 'is-ready' : ''}`}>
           <span className="italic">{p.title}</span>
           {p.date && <span className="opacity-40"> · {p.date}</span>}
@@ -119,6 +133,7 @@ export default function Lightbox({ photos, index, onClose, onIndex }) {
       <span className="absolute top-5 left-5 sm:top-7 sm:left-8 text-[11px] sm:text-xs tracking-[0.2em] opacity-30 tabular-nums">
         {String(current + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
       </span>
-    </div>
+    </div>,
+    document.body
   )
 }
